@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Security Analytics — AI Prompt Privacy Firewall</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>Security Analytics &amp; Privacy Dashboard</h1>
+        <p>100% local telemetry. Actual secrets are never stored or logged.</p>
+      </div>
+      <button id="reset" type="button" class="dangerBtn">Reset Stats</button>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><span>Total Scans</span><b id="scans">0</b></div>
+      <div class="kpi"><span>Findings</span><b id="findings">0</b></div>
+      <div class="kpi"><span>Redactions</span><b id="redactions">0</b></div>
+      <div class="kpi"><span>Blocked Sends</span><b id="blocked">0</b></div>
+      <div class="kpi"><span>Local Restores</span><b id="restorations">0</b></div>
+    </section>
+
+    <section class="panel">
+      <div class="panelHead">
+        <div>
+          <h3>Findings by Category</h3>
+          <p>Aggregate counts across all protected tabs</p>
+        </div>
+      </div>
+      <div id="categories"></div>
+    </section>
+
+    <footer>
+      <p>AI Prompt Privacy Firewall · All detection, redaction, and restoration runs strictly inside your browser.</p>
+    </footer>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

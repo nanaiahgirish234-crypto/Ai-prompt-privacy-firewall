@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Prompt Privacy Firewall</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <h1>Prompt Privacy Firewall</h1>
+      <p class="sub">Local-first protection · Mode: <b id="modeLabel">Balanced</b></p>
+    </div>
+    <span class="pill">0 bytes external</span>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <span class="lbl">Findings</span>
+      <strong id="findings">0</strong>
+    </div>
+    <div class="card">
+      <span class="lbl">Redactions</span>
+      <strong id="redactions">0</strong>
+    </div>
+    <div class="card">
+      <span class="lbl">Blocked Sends</span>
+      <strong id="blocked">0</strong>
+    </div>
+    <div class="card">
+      <span class="lbl">Local Restores</span>
+      <strong id="restorations">0</strong>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="showBtn" type="button" class="btn primary">Open Live Panel on Page</button>
+    <button id="dashboardBtn" type="button" class="btn">Security Dashboard</button>
+    <button id="settingsBtn" type="button" class="btn">Policy &amp; Rules Settings</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

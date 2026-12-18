@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings — AI Prompt Privacy Firewall</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Privacy Policy &amp; Detection Settings</h1>
+    <p class="hint">Configure protection strictness, AI response restoration, and local detection rules.</p>
+
+    <section class="panel">
+      <h2>Protection Mode</h2>
+      <label class="mode">
+        <input type="radio" name="mode" value="strict">
+        <span>
+          <b>Strict Mode</b>
+          <small>Block any send containing detected sensitive data and redact all findings before submission.</small>
+        </span>
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="balanced">
+        <span>
+          <b>Balanced Mode (Recommended)</b>
+          <small>Auto-redact high-confidence secrets on send and pause uncertain items for your review.</small>
+        </span>
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="learning">
+        <span>
+          <b>Learning Mode</b>
+          <small>Pause first send with warnings; press Send again to proceed without automatic redaction.</small>
+        </span>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Built-in Detection Rules</h2>
+      <div id="rules" class="rulesGrid"></div>
+    </section>
+
+    <button id="save" type="button" class="save">Save Settings</button>
+    <span id="status" class="status"></span>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

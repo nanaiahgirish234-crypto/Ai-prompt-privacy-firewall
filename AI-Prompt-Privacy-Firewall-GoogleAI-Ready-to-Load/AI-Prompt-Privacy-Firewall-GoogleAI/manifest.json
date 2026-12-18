@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompt Privacy Firewall",
+  "version": "3.6.3",
+  "description": "Local-first prompt privacy firewall with real-time highlighting, risk scoring, reversible redaction, and safe AI response restoration.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Prompt Privacy Firewall"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*",
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "detector.js",
+        "redactor.js",
+        "responseView.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
